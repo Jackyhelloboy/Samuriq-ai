@@ -152,3 +152,40 @@ body, .premium-site.pro5, .account-entry, .suite .suite-main {
 @media (max-width: 760px) {
   .guest-top-brand span { display: none; }
 }
+
+
+/* Premium workspace refresh — scoped to authenticated and public workspace chrome. */
+.v7-suite.v6-suite { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.v7-suite.v6-suite .suite-main { min-width:0; background:#f5f7f3; }
+.v7-suite.v6-suite .suite-sidebar nav a { color:var(--ink)!important; font-weight:500; border-radius:10px; }
+.v7-suite.v6-suite .suite-sidebar nav a:not(.selected):hover { background:#f1f5ef; }
+.v7-suite.v6-suite .suite-sidebar nav a.selected { color:#234b3d!important; font-weight:700; border-left-color:#477c65!important; }
+.v7-suite.v6-suite .suite-sidebar nav a svg { color:#567b69; flex-shrink:0; stroke-width:1.8; }
+.v7-suite.v6-suite .sidebar-label,.v7-suite.v6-suite .nav-section-label { color:#52665b!important; letter-spacing:.08em; }
+.v7-suite.v6-suite .suite-heading { padding-bottom:16px; border-bottom:1px solid #dce4da; margin-bottom:22px; }
+.v7-suite.v6-suite .suite-heading h1 { font-size:clamp(25px,2.3vw,38px); letter-spacing:-.045em; font-weight:720; line-height:1.15; }
+.v7-suite.v6-suite .suite-heading .eyebrow { color:#426e5b; letter-spacing:.09em; }
+.v7-suite.v6-suite .suite-card { border:1px solid #dce4da!important; border-radius:16px!important; box-shadow:0 2px 5px rgb(23 46 40 / 3%)!important; min-width:0; }
+.v7-suite.v6-suite .suite-card h2 { font-size:19px; font-weight:680; letter-spacing:-.025em; }
+.v7-suite.v6-suite .suite-stats { display:grid!important; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:12px; border:0!important; background:transparent!important; box-shadow:none!important; }
+.v7-suite.v6-suite .suite-stats > article { min-width:0; background:#fff; border:1px solid #dce4da!important; border-radius:14px; padding:18px!important; box-shadow:0 2px 5px rgb(23 46 40 / 3%); display:grid; align-content:start; gap:7px; }
+.v7-suite.v6-suite .metric-icon { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:#eaf1e9; color:#315b4e; }
+.v7-suite.v6-suite .suite-stats > article > strong { font-size:clamp(24px,2.5vw,34px); font-variant-numeric:tabular-nums; letter-spacing:-.04em; overflow-wrap:anywhere; }
+.v7-suite.v6-suite .suite-stats > article > span:not(.metric-icon) { font-weight:600; color:#52665b; }
+.v7-suite.v6-suite .hiring-launch { gap:12px; }
+.v7-suite.v6-suite .hiring-launch > a { border-radius:14px; border:1px solid #dce4da; padding:16px; min-width:0; }
+.v7-suite.v6-suite .hiring-launch > a > svg { flex-shrink:0; color:#315b4e; }
+.v7-suite.v6-suite .dashboard-main-grid > *, .v7-suite.v6-suite .v7-work-grid > * { min-width:0; }
+.v7-suite.v6-suite .suite-table th { color:#52665b; font-size:11px; letter-spacing:.035em; }
+.v7-suite.v6-suite .suite-table td { vertical-align:middle; }
+.v7-suite.v6-suite .table-scroll { max-width:100%; overflow-x:auto; }
+.v7-suite.v6-suite .suite-card .button { border-radius:10px; }
+.v7-suite.v6-suite .premium-disclosure > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; padding:4px 0; }
+.v7-suite.v6-suite .premium-disclosure > summary::-webkit-details-marker { display:none; }
+.v7-suite.v6-suite .premium-disclosure > summary svg { color:#315b4e; flex-shrink:0; }
+.v7-suite.v6-suite .premium-disclosure[open] > summary { margin-bottom:16px; }
+.v7-suite.v6-suite .premium-disclosure[open] > summary > svg { transform:rotate(180deg); }
+@media (min-width:1101px) { .v7-suite.v6-suite .suite-main { padding:28px clamp(24px,3vw,48px)!important; } }
+@media (max-width:760px) { .v7-suite.v6-suite .suite-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .v7-suite.v6-suite .suite-stats > article { padding:12px!important; } .v7-suite.v6-suite .suite-heading h1 { font-size:26px; } }
+@media (max-width:340px) { .v7-suite.v6-suite .suite-stats { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .v7-suite.v6-suite *, .v7-suite.v6-suite *::before, .v7-suite.v6-suite *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }

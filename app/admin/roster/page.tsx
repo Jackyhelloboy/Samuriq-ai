@@ -63,7 +63,12 @@ export default async function Roster({
         : false,
     };
   });
-  const working = list.filter((x) => x.a.status === "approved");
+  // Device information is restricted to the owner and reflects recorded profile data.
+  const deviceOf = (p: typeof participants.$inferSelect) => p.device.trim() || "Not recorded";
+  const deviceOptions = [...new Set(list.map(x => deviceOf(x.p)))].sort();
+  const selectedDevice = staff.role === "owner" && deviceOptions.includes(q.device || "") ? q.device : "";
+  const visible = selectedDevice ? list.filter(x => deviceOf(x.p) === selectedDevice) : list;
+  const working = visible.filter((x) => x.a.status === "approved");
   return (
     <Shell admin active="Project roster">
       <Heading
@@ -82,12 +87,13 @@ export default async function Roster({
             ))}
           </select>
         </label>
+        {staff.role === "owner" && <label>Recorded device<select name="device" defaultValue={selectedDevice}><option value="">All devices</option>{deviceOptions.map(device => <option key={device} value={device}>{device}</option>)}</select></label>}
         <button className="button light" style={{ marginTop: 10 }}>
           Show
         </button>
       </form>
       {job && staff.role === "owner" && (
-        <p><a className="button light" href={"/admin/roster/export?project=" + encodeURIComponent(job.id)}>Export this project's registrations</a></p>
+        <p><a className="button light" href={"/admin/roster/export?project=" + encodeURIComponent(job.id)}>Export all project registrations</a></p>
       )}
       {job&&<section className="suite-card"><h2>Team assignment queue</h2><p>Direct applicants are balanced across eligible project TLs. Existing teams and TL referrals stay fixed. After appointing new TLs, route up to 100 waiting applications at a time. Contact consent and additional-project permissions still apply.</p><form action={routeWaitingApplicants}><input type="hidden" name="projectId" value={job.id}/><button>Route waiting applicants</button></form></section>}
       {job && (
@@ -99,7 +105,7 @@ export default async function Roster({
           >
             {stateLabel(projectState(job))}
           </span>{" "}
-          {working.length} approved assignments · {list.length - working.length}{" "}
+          {working.length} approved assignments · {visible.length - working.length}{" "}
           registered or pending · {working.filter((x) => !x.today).length} not
           reported today
         </p>
@@ -110,6 +116,7 @@ export default async function Roster({
             <tr>
               <th>Name</th>
               <th>Team</th>
+              {staff.role === "owner" && <><th>Recorded device</th><th>OS / version</th></>}
               <th>Telegram</th>
               <th>Status</th>
               <th>Verified</th>
@@ -120,10 +127,11 @@ export default async function Roster({
             </tr>
           </thead>
           <tbody>
-            {list.map((x) => (
+            {visible.map((x) => (
               <tr key={x.a.userId}>
                 <td>{x.p.name}</td>
                 <td>{teamByUser.get(x.a.userId) || "Awaiting assignment"}</td>
+                {staff.role === "owner" && <><td>{deviceOf(x.p)}</td><td>{[x.p.mobileOs, x.p.osVersion].filter(Boolean).join(" · ") || "Not recorded"}</td></>}
                 <td>{x.p.telegram}</td>
                 <td>{x.a.status}</td>
                 <td>{x.a.communityVerified ? "Yes" : "No"}</td>
@@ -145,9 +153,9 @@ export default async function Roster({
                 <td>{x.mins}</td>
               </tr>
             ))}
-            {!list.length && (
+            {!visible.length && (
               <tr>
-                <td colSpan={9}>No registrations for this project yet.</td>
+                <td colSpan={staff.role === "owner" ? 11 : 9}>No registrations match the selected filters.</td>
               </tr>
             )}
           </tbody>

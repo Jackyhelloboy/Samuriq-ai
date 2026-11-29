@@ -64,13 +64,21 @@ export function Empty({
 export function Stats({ items }: { items: [string, number | string][] }) {
   return (
     <div className="suite-stats">
-      {items.map(([label, value]) => (
-        <article key={label}>
-          <span>{label}</span>
-          <strong>{value}</strong>
-          <small>Current workspace data</small>
-        </article>
-      ))}
+      {items.map(([label, value]) => {
+        const key = label.toLowerCase();
+        const MetricIcon = /payment|earning|payout|expense|balance/.test(key) ? Wallet
+          : /project/.test(key) ? FolderOpen
+          : /attendance|report|record|review|application/.test(key) ? ShieldCheck
+          : /member|team|vendor|contributor|people|participant/.test(key) ? Users
+          : /follow-up|pending|outstanding/.test(key) ? Bell : ChartNoAxesCombined;
+        return (
+          <article key={label}>
+            <span className="metric-icon"><MetricIcon size={19} aria-hidden="true" /></span>
+            <span>{label}</span>
+            <strong>{value}</strong>
+          </article>
+        );
+      })}
     </div>
   );
 }
